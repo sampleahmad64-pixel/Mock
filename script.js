@@ -148,10 +148,27 @@ class XPathTester {
             }
         }
 
-        // Attach listeners
-        ['click', 'input', 'focus'].forEach(eventType => {
+        // Attach specific listeners based on element type to prevent redundant triggering (e.g., focus + click)
+        let eventTypes = ['click'];
+        if (el.tagName === 'INPUT') {
+            eventTypes = ['input', 'change'];
+        } else if (el.tagName === 'BUTTON' || el.tagName === 'A' || el.classList.contains('mock-btn') || el.classList.contains('mock-tab')) {
+            eventTypes = ['click'];
+        } else {
+            eventTypes = ['click', 'focus']; // Generic elements
+        }
+
+        eventTypes.forEach(eventType => {
             el.addEventListener(eventType, (e) => {
-                this.logInteraction(label, eventType, xpath, el);
+                const now = Date.now();
+                const lastTime = el._lastAction || 0;
+
+                // Debounce to prevent rapid fire (e.g., dblclick or rapid extension scripts)
+                if (now - lastTime < 500) return;
+
+                el._lastAction = now;
+                el._lastType = eventType;
+                this.logInteraction(label, eventType, xpath, el, true);
             });
         });
 
@@ -187,15 +204,17 @@ class XPathTester {
         return match ? match[1] : null;
     }
 
-    logInteraction(label, eventType, xpath, element) {
+    logInteraction(label, eventType, xpath, element, incrementCounter = true) {
         // Visual feedback
         element.classList.remove('triggered');
         void element.offsetWidth; // trigger reflow
         element.classList.add('triggered');
 
         // Update stats
-        this.triggersCount++;
-        this.totalTriggersEl.textContent = this.triggersCount;
+        if (incrementCounter) {
+            this.triggersCount++;
+            this.totalTriggersEl.textContent = this.triggersCount;
+        }
 
         // Add log entry
         const entry = document.createElement('div');
