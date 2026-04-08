@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XPath Tester | Automation Sandbox</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>XP-TESTER</span>
+                </div>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    Live Sandbox
+                </div>
+            </div>
+
+            <div class="interaction-log-panel">
+                <h3>Interaction Log</h3>
+                <div id="interaction-log" class="log-entries">
+                    <div class="log-placeholder">Waiting for interactions...</div>
+                </div>
+                <button id="clear-log" class="btn-secondary">Clear Log</button>
+            </div>
+
+            <div class="stats-panel">
+                <h3>Statistics</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Elements</span>
+                        <span id="total-elements" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Triggers Hit</span>
+                        <span id="total-triggers" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>MEXC Executor Test Environment</h1>
+                <p>Deploy your extension and interact with the elements below. All DOM nodes are generated to match specific XPaths.</p>
+            </header>
+
+            <div class="test-sections" id="test-sections">
+                <!-- Dynamically populated -->
+                <div class="loading">Generating DOM nodes...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification system -->
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
